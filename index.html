@@ -65,6 +65,7 @@
     .read-more-btn,
     .back-btn,
     .nav-pager-btn,
+    .all-projects-btn,
     .summary-chip,
     .contact-panel h2,
     button {
@@ -134,6 +135,15 @@
       padding: 4.25rem 1.5rem 3rem;
     }
 
+    .view-animate {
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
     /* Header */
     header {
       margin-bottom: 2rem;
@@ -187,6 +197,7 @@
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 500;
+      cursor: pointer;
       transition: all 0.2s ease;
     }
 
@@ -194,6 +205,18 @@
       border-color: var(--accent);
       color: var(--accent);
       transform: translateY(-1px);
+    }
+
+    .btn-link.primary-nav {
+      background: rgba(163, 184, 153, 0.14);
+      border-color: rgba(163, 184, 153, 0.45);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-link.primary-nav:hover {
+      background: rgba(163, 184, 153, 0.24);
+      color: var(--text);
     }
 
     /* 1. Core Capabilities Strip */
@@ -245,7 +268,7 @@
 
     /* 2. Featured Project Jumpers */
     .featured-section {
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
       scroll-margin-top: 1.5rem;
     }
 
@@ -344,7 +367,7 @@
       color: var(--accent);
     }
 
-    /* Multi-Jumper Grid inside X65 Featured Card & Program Strip */
+    /* Multi-Jumper Grid inside Program Featured Cards & Detail Sub-Bars */
     .sub-jumper-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -383,6 +406,76 @@
       background: rgba(168, 153, 181, 0.14);
     }
 
+    /* Full Projects Archive Banner / Click-Through Button on Main Page */
+    .archive-cta-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: linear-gradient(135deg, rgba(24, 26, 24, 0.92), rgba(18, 18, 20, 0.94));
+      border: 1px solid rgba(163, 184, 153, 0.32);
+      border-radius: 12px;
+      padding: 1.35rem 1.55rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .archive-cta-text h3 {
+      font-family: 'Oxanium', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .archive-cta-text p {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .all-projects-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      background: rgba(163, 184, 153, 0.16);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .all-projects-btn:hover {
+      background: rgba(163, 184, 153, 0.28);
+      transform: translateX(3px);
+      box-shadow: 0 8px 20px -8px rgba(163, 184, 153, 0.35);
+    }
+
+    /* Projects Directory Page Header */
+    .projects-page-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .projects-page-header h2 {
+      font-size: clamp(1.65rem, 3.5vw, 2.25rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .projects-page-header p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
     .program-jump-bar {
       display: flex;
       flex-wrap: wrap;
@@ -414,7 +507,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
     }
 
     .filter-btn {
@@ -456,7 +549,7 @@
       background: var(--border);
     }
 
-    /* Summary Project Cards (Main Overview) */
+    /* Summary Project Cards (Projects Index View) */
     .projects-list {
       display: flex;
       flex-direction: column;
@@ -675,15 +768,6 @@
     /* ===================================================================
        DEDICATED FULL-PAGE PROJECT DETAIL VIEW ("READ MORE" PAGE)
        =================================================================== */
-    .detail-page {
-      animation: fadeSlideIn 0.22s ease;
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
     .detail-topbar {
       display: flex;
       justify-content: space-between;
@@ -693,6 +777,12 @@
       margin-bottom: 1.5rem;
       padding-bottom: 1rem;
       border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-left-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
     }
 
     .back-btn {
@@ -705,7 +795,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -1145,9 +1235,9 @@
   <div class="container">
 
     <!-- ===================================================================
-         VIEW 1: MAIN OVERVIEW PAGE (PERSONAL INFO + QUICK SUMMARIES)
+         VIEW 1: MAIN OVERVIEW PAGE (PERSONAL INFO, SKILLS, FEATURED & CONTACT)
          =================================================================== -->
-    <div id="overview-view">
+    <div id="overview-view" class="view-animate">
       <header>
         <div class="eyebrow">Prague, CZ // Hardware // Avionics // Embedded Systems</div>
         <h1>Natanael Čandík</h1>
@@ -1155,6 +1245,7 @@
           Cybernetics and Robotics student at CTU FEE. Member of Avionics and PR subsections of CTU Space Research. 3D modelling and 3D printer design.
         </p>
         <div class="header-links">
+          <a class="btn-link primary-nav open-projects-index" href="#projects">All Projects (15) →</a>
           <a class="btn-link" href="#capabilities">Skills ↓</a>
           <a class="btn-link" href="#featured">Featured Builds ↓</a>
           <a class="btn-link" href="#contact">Contact ↓</a>
@@ -1174,7 +1265,7 @@
         <div class="cap-card">
           <h2>02 // Embedded &amp; Linux SBCs</h2>
           <ul class="cap-list">
-            <li><strong>Platforms</strong>STM32, ESP32, Arduino &amp; Raspberry / Orange Pi</li>
+            <li><strong>Platforms</strong>STM32, ESP32, ATmega328P &amp; Raspberry / Orange Pi</li>
             <li><strong>Interfacing</strong>Closed-loop, analog &amp; digital sensors, displays</li>
             <li><strong>Firmware</strong>Klipper kinematics, CAN/USB &amp; state machines</li>
           </ul>
@@ -1182,7 +1273,7 @@
         <div class="cap-card">
           <h2>03 // PCBs &amp; Power Systems</h2>
           <ul class="cap-list">
-            <li><strong>Custom Boards</strong>Active pressure regulation &amp; eFuse protection PCBs</li>
+            <li><strong>Custom Boards</strong>Pressure regulation, eFuse &amp; MOSFET daughterboards</li>
             <li><strong>Power &amp; Test</strong>Custom PSUs, distribution boards &amp; protoboard rigs</li>
             <li><strong>Focus</strong>Sensor conditioning &amp; iterative board layout</li>
           </ul>
@@ -1228,10 +1319,37 @@
             </div>
           </div>
 
+          <div class="featured-card">
+            <div>
+              <div class="featured-top">
+                <span class="featured-index">02 // SUNLU T3 OVERHAUL PROGRAM</span>
+                <span class="badge badge-redesign">4 Subsystems</span>
+              </div>
+              <h3>Sunlu T3 Rebuild</h3>
+              <p class="featured-focus">
+                <strong>Now:</strong> Removing the 120mm 6k fan, migrating mainboards, and developing an <strong>ATmega328P daughterboard</strong> for Orange Pi comms &amp; MOSFET fan/LED switching.
+              </p>
+            </div>
+            <div class="sub-jumper-grid" aria-label="Sunlu T3 subsystem build logs">
+              <a class="sub-jumper open-project-link" href="#project/proj-sunlu-mech" data-project="proj-sunlu-mech">
+                <span>01. Motion &amp; Cooling</span><span>→</span>
+              </a>
+              <a class="sub-jumper open-project-link" href="#project/proj-sunlu-pcb" data-project="proj-sunlu-pcb">
+                <span>02. ATmega328P Board</span><span>→</span>
+              </a>
+              <a class="sub-jumper open-project-link" href="#project/proj-sunlu-fw" data-project="proj-sunlu-fw">
+                <span>03. Bridge FW &amp; Klipper</span><span>→</span>
+              </a>
+              <a class="sub-jumper rd-jump open-project-link" href="#project/proj-sunlu-tuning" data-project="proj-sunlu-tuning">
+                <span>04. Input Shaper &amp; Tune</span><span>→</span>
+              </a>
+            </div>
+          </div>
+
           <a class="featured-card open-project-link" href="#project/proj-hexcore" data-project="proj-hexcore">
             <div>
               <div class="featured-top">
-                <span class="featured-index">02 // ADDITIVE SYSTEMS</span>
+                <span class="featured-index">03 // ADDITIVE SYSTEMS</span>
                 <span class="badge badge-progress">In Progress</span>
               </div>
               <h3>Hexcore CoreXY</h3>
@@ -1245,7 +1363,7 @@
           <a class="featured-card open-project-link" href="#project/proj-pressure" data-project="proj-pressure">
             <div>
               <div class="featured-top">
-                <span class="featured-index">03 // CTU SPACE RESEARCH</span>
+                <span class="featured-index">04 // CTU SPACE RESEARCH</span>
                 <span class="badge badge-progress">In Progress</span>
               </div>
               <h3>Active Pressure Reg. Board</h3>
@@ -1257,6 +1375,31 @@
           </a>
         </div>
       </section>
+
+      <!-- 3. CLICK-THROUGH BANNER TO FULL PROJECTS INDEX -->
+      <section class="archive-cta-banner" aria-label="Full projects archive link">
+        <div class="archive-cta-text">
+          <h3>Full Engineering Log &amp; Project Archive</h3>
+          <p>Browse all 15 builds, subsystem breakdowns, filter by development status, and open detailed schematics, state machines &amp; photo logs.</p>
+        </div>
+        <a class="all-projects-btn open-projects-index" href="#projects">Explore All Projects →</a>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 2: ALL PROJECTS INDEX PAGE (CLICK-TAB FROM MAIN PAGE)
+         =================================================================== -->
+    <div id="projects-view" class="view-animate hidden" aria-live="polite">
+      <div class="detail-topbar">
+        <button id="back-from-projects" class="back-btn" type="button">← Back to Main Overview</button>
+        <span class="detail-breadcrumb">Engineering Portfolio // All Projects Index</span>
+      </div>
+
+      <div class="projects-page-header">
+        <div class="eyebrow">Build Logs // Subsystems // R&amp;D</div>
+        <h2>Projects &amp; Hardware Builds</h2>
+        <p>Filter builds by development stage or click any card to open its full build log, hardware specs, state diagrams, and photo documentation.</p>
+      </div>
 
       <!-- Status Filter Buttons -->
       <div class="filter-bar" role="group" aria-label="Filter projects by status">
@@ -1389,7 +1532,127 @@
       </section>
 
       <!-- ===================================================================
-           GROUP 2: OTHER HARDWARE, AVIONICS & EMBEDDED BUILDS SUMMARY CARDS
+           GROUP 2: SUNLU T3 OVERHAUL PROGRAM SUMMARY CARDS
+           =================================================================== -->
+      <div class="section-title" data-section-group="sunlu">Sunlu T3 Overhaul Program // Subsystems</div>
+
+      <section class="projects-list" data-section-group="sunlu">
+
+        <article class="project-card" data-status="redesign progress" style="--bg-image: none;">
+          <div class="card-content">
+            <div class="card-top">
+              <div>
+                <h3><a class="card-title-link open-project-link" href="#project/proj-sunlu-mech" data-project="proj-sunlu-mech">Sunlu T3 — Motion Frame &amp; Cooling Architecture Revision</a></h3>
+                <div class="card-meta-row">
+                  <span class="card-subtitle">Sunlu T3 Subsystem 01 · Linear Rails/Rods &amp; 120mm 6k Fan Removal</span>
+                  <span class="time-tag updated">Updated: Nov 2026</span>
+                </div>
+              </div>
+              <div class="badge-group">
+                <span class="badge badge-redesign">Redesign</span>
+                <span class="badge badge-progress">Build in Progress</span>
+              </div>
+            </div>
+            <p class="summary-text">
+              Mechanical and cooling architecture overhaul featuring X-axis linear rail, custom Y-axis linear rods, Z-bracing, and removal of the bulky 120mm 6,000 RPM auxiliary blower in favor of a cleaner electronics bay and lighter gantry setup.
+            </p>
+            <div class="summary-footer">
+              <div class="summary-chips">
+                <span class="summary-chip"><strong>Extruder:</strong>BIQU H2 V2S Lite</span>
+                <span class="summary-chip"><strong>Cooling Rev:</strong>120mm 6k Fan Removed</span>
+                <span class="summary-chip"><strong>Stage:</strong>3/5 Frame &amp; Bay Rev</span>
+              </div>
+              <a class="read-more-btn open-project-link" href="#project/proj-sunlu-mech" data-project="proj-sunlu-mech">Read Full Build Log →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-status="progress" style="--bg-image: none;">
+          <div class="card-content">
+            <div class="card-top">
+              <div>
+                <h3><a class="card-title-link open-project-link" href="#project/proj-sunlu-pcb" data-project="proj-sunlu-pcb">Sunlu T3 — ATmega328P Comms &amp; MOSFET Daughterboard</a></h3>
+                <div class="card-meta-row">
+                  <span class="card-subtitle">Sunlu T3 Subsystem 02 · Orange Pi–Mainboard Bridge &amp; High-Current Switching PCB</span>
+                  <span class="time-tag updated">Updated: Nov 2026</span>
+                </div>
+              </div>
+              <div class="badge-group">
+                <span class="badge badge-progress">Build in Progress</span>
+              </div>
+            </div>
+            <p class="summary-text">
+              Custom ATmega328P-powered daughterboard engineered to bridge communication between the Orange Pi Zero 2W host and the printer mainboard while providing dedicated low-side MOSFET channels for PWM fan control and enclosure LED lighting.
+            </p>
+            <div class="summary-footer">
+              <div class="summary-chips">
+                <span class="summary-chip"><strong>MCU:</strong>ATmega328P</span>
+                <span class="summary-chip"><strong>Role:</strong>Orange Pi ↔ Mainboard Comms</span>
+                <span class="summary-chip"><strong>Power I/O:</strong>MOSFET LEDs &amp; Fans</span>
+              </div>
+              <a class="read-more-btn open-project-link" href="#project/proj-sunlu-pcb" data-project="proj-sunlu-pcb">Read Full Build Log →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-status="concept" style="--bg-image: none;">
+          <div class="card-content">
+            <div class="card-top">
+              <div>
+                <h3><a class="card-title-link open-project-link" href="#project/proj-sunlu-fw" data-project="proj-sunlu-fw">Sunlu T3 — Daughterboard Firmware &amp; Klipper Secondary MCU</a></h3>
+                <div class="card-meta-row">
+                  <span class="card-subtitle">Sunlu T3 Subsystem 03 · ATmega328P Protocol &amp; Klipper Host Integration</span>
+                  <span class="time-tag updated">Planned · Nov 2026</span>
+                </div>
+              </div>
+              <div class="badge-group">
+                <span class="badge badge-concept">Concept</span>
+              </div>
+            </div>
+            <p class="summary-text">
+              Embedded firmware and Klipper configuration plan for the ATmega328P daughterboard—handling deterministic UART/I²C link routing between the Orange Pi Zero 2W and motion controller alongside PWM fan curves and LED status macros.
+            </p>
+            <div class="summary-footer">
+              <div class="summary-chips">
+                <span class="summary-chip"><strong>Host:</strong>Orange Pi Zero 2W</span>
+                <span class="summary-chip"><strong>Stack:</strong>Klipper + ATmega328P</span>
+              </div>
+              <a class="read-more-btn open-project-link" href="#project/proj-sunlu-fw" data-project="proj-sunlu-fw">Read Architecture →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-status="concept" style="--bg-image: none;">
+          <div class="card-content">
+            <div class="card-top">
+              <div>
+                <h3><a class="card-title-link open-project-link" href="#project/proj-sunlu-tuning" data-project="proj-sunlu-tuning">Sunlu T3 — Commissioning &amp; Input Shaper Calibration</a></h3>
+                <div class="card-meta-row">
+                  <span class="card-subtitle">Sunlu T3 Subsystem 04 · ADXL345 Resonance Compensation &amp; Thermal Verification</span>
+                  <span class="time-tag updated">Planned · Nov 2026</span>
+                </div>
+              </div>
+              <div class="badge-group">
+                <span class="badge badge-concept">Concept</span>
+              </div>
+            </div>
+            <p class="summary-text">
+              Final mechanical and thermal commissioning plan covering ADXL345 input-shaper resonance measurements on the rebuilt linear-rail/rod gantry, PID thermal tuning, and endurance testing of the MOSFET fan/LED stages.
+            </p>
+            <div class="summary-footer">
+              <div class="summary-chips">
+                <span class="summary-chip"><strong>Calibration:</strong>ADXL345 Input Shaper</span>
+                <span class="summary-chip"><strong>Validation:</strong>MOSFET Load &amp; PID</span>
+              </div>
+              <a class="read-more-btn open-project-link" href="#project/proj-sunlu-tuning" data-project="proj-sunlu-tuning">Read Test Plan →</a>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- ===================================================================
+           GROUP 3: OTHER HARDWARE, AVIONICS & EMBEDDED BUILDS SUMMARY CARDS
            =================================================================== -->
       <div class="section-title" data-section-group="other-builds">Other Hardware, Avionics &amp; Embedded Builds</div>
 
@@ -1509,35 +1772,6 @@
           </div>
         </article>
 
-        <article class="project-card" data-status="redesign progress" style="--bg-image: none;">
-          <div class="card-content">
-            <div class="card-top">
-              <div>
-                <h3><a class="card-title-link open-project-link" href="#project/proj-sunlu" data-project="proj-sunlu">Sunlu T3 — Heavy Mechanical &amp; Cooling Overhaul</a></h3>
-                <div class="card-meta-row">
-                  <span class="card-subtitle">Custom Motion System &amp; High-Static-Pressure Cooling</span>
-                  <span class="time-tag updated">Updated: Jul 2025</span>
-                </div>
-              </div>
-              <div class="badge-group">
-                <span class="badge badge-redesign">Redesign</span>
-                <span class="badge badge-progress">Build in Progress</span>
-              </div>
-            </div>
-            <p class="summary-text">
-              Ground-up mechanical and cooling rebuild of a Sunlu T3 featuring linear rails/rods, custom electronics chassis, 120mm 6k RPM auxiliary blower, and Klipper MCU migration.
-            </p>
-            <div class="summary-footer">
-              <div class="summary-chips">
-                <span class="summary-chip"><strong>Extruder:</strong>BIQU H2 V2S Lite</span>
-                <span class="summary-chip"><strong>Host:</strong>Orange Pi Zero 2W</span>
-                <span class="summary-chip"><strong>Stage:</strong>3/5 Rebuild &amp; MCU</span>
-              </div>
-              <a class="read-more-btn open-project-link" href="#project/proj-sunlu" data-project="proj-sunlu">Read Full Build Log →</a>
-            </div>
-          </div>
-        </article>
-
         <article class="project-card" data-status="untested" style="--bg-image: none;">
           <div class="card-content">
             <div class="card-top">
@@ -1597,7 +1831,7 @@
       </section>
 
       <!-- ===================================================================
-           GROUP 3: CONCEPTUAL R&D SUMMARY CARDS
+           GROUP 4: CONCEPTUAL R&D SUMMARY CARDS
            =================================================================== -->
       <div class="section-title" data-section-group="concepts">Conceptual R&amp;D // On the Drawing Board</div>
 
@@ -1633,11 +1867,14 @@
     </div>
 
     <!-- ===================================================================
-         VIEW 2: FULL-PAGE PROJECT DETAIL VIEW (CLICK-OPEN "READ MORE" PAGES)
+         VIEW 3: FULL-PAGE PROJECT DETAIL VIEW (CLICK-OPEN "READ MORE" PAGES)
          =================================================================== -->
-    <div id="detail-view" class="detail-page hidden" aria-live="polite">
+    <div id="detail-view" class="view-animate hidden" aria-live="polite">
       <div class="detail-topbar">
-        <button id="back-to-overview" class="back-btn" type="button">← Back to Portfolio Overview</button>
+        <div class="topbar-left-actions">
+          <button id="back-to-prev-view" class="back-btn" type="button">← Back to Projects</button>
+          <button id="back-to-home" class="back-btn" type="button">Main Overview</button>
+        </div>
         <span id="detail-breadcrumb" class="detail-breadcrumb">Build Log</span>
       </div>
 
@@ -1650,27 +1887,35 @@
         <a class="sub-jumper rd-jump open-project-link" href="#project/proj-aether-radar" data-project="proj-aether-radar">04. 5.8 GHz Radar R&amp;D</a>
       </div>
 
+      <!-- Sunlu T3 Sub-Navigation (Shown automatically when viewing any Sunlu T3 subsystem) -->
+      <div id="detail-sunlu-bar" class="program-jump-bar hidden" aria-label="Switch Sunlu T3 subsystem">
+        <span class="program-bar-label">Sunlu T3 Subsystems:</span>
+        <a class="sub-jumper open-project-link" href="#project/proj-sunlu-mech" data-project="proj-sunlu-mech">01. Motion &amp; Cooling</a>
+        <a class="sub-jumper open-project-link" href="#project/proj-sunlu-pcb" data-project="proj-sunlu-pcb">02. ATmega328P Board</a>
+        <a class="sub-jumper open-project-link" href="#project/proj-sunlu-fw" data-project="proj-sunlu-fw">03. Bridge FW &amp; Klipper</a>
+        <a class="sub-jumper rd-jump open-project-link" href="#project/proj-sunlu-tuning" data-project="proj-sunlu-tuning">04. Input Shaper &amp; Tune</a>
+      </div>
+
       <!-- Dynamic Full Project Content Mount -->
       <div id="detail-mount"></div>
 
       <!-- Bottom Sequential Navigation -->
       <div class="detail-pager">
         <button id="prev-project-btn" class="nav-pager-btn" type="button">← Previous Project</button>
-        <button id="mid-overview-btn" class="nav-pager-btn" type="button">All Projects Index</button>
+        <button id="mid-projects-btn" class="nav-pager-btn" type="button">All Projects Index</button>
         <button id="next-project-btn" class="nav-pager-btn" type="button">Next Project →</button>
       </div>
     </div>
 
     <!-- ===================================================================
          HIDDEN SOURCE TEMPLATES FOR EACH FULL PROJECT PAGE
-         (Edit full descriptions, trackers, diagrams, and photo galleries here)
          =================================================================== -->
     <div id="project-templates" class="hidden" aria-hidden="true">
 
       <!-- TEMPLATE 01: X65 AIRFRAME -->
       <template id="tpl-proj-aether-airframe"
                 data-group="X65 Aether UAV Program // Subsystem 01 of 04"
-                data-x65="true"
+                data-program="x65"
                 data-bg="none"
                 data-short-title="01. Airframe & Canards">
         <div class="detail-header">
@@ -1735,7 +1980,7 @@
       <!-- TEMPLATE 02: CEPHALON V1 FC -->
       <template id="tpl-proj-aether-fc"
                 data-group="X65 Aether UAV Program // Subsystem 02 of 04"
-                data-x65="true"
+                data-program="x65"
                 data-bg="none"
                 data-short-title="02. Cephalon v1 FC">
         <div class="detail-header">
@@ -1784,7 +2029,7 @@
       <!-- TEMPLATE 03: X65 FLIGHT FIRMWARE -->
       <template id="tpl-proj-aether-fw"
                 data-group="X65 Aether UAV Program // Subsystem 03 of 04"
-                data-x65="true"
+                data-program="x65"
                 data-bg="none"
                 data-short-title="03. Flight Firmware">
         <div class="detail-header">
@@ -1816,7 +2061,7 @@
       <!-- TEMPLATE 04: 5.8 GHZ FMCW RADAR -->
       <template id="tpl-proj-aether-radar"
                 data-group="X65 Aether UAV Program // Subsystem 04 of 04"
-                data-x65="true"
+                data-program="x65"
                 data-bg="none"
                 data-short-title="04. 5.8 GHz Radar R&D">
         <div class="detail-header">
@@ -1849,10 +2094,173 @@
         </div>
       </template>
 
-      <!-- TEMPLATE 05: HEXCORE -->
+      <!-- TEMPLATE 05: SUNLU T3 MOTION & COOLING -->
+      <template id="tpl-proj-sunlu-mech"
+                data-group="Sunlu T3 Overhaul Program // Subsystem 01 of 04"
+                data-program="sunlu"
+                data-bg="none"
+                data-short-title="01. Motion & Cooling">
+        <div class="detail-header">
+          <div>
+            <h2>Sunlu T3 — Motion Frame &amp; Cooling Architecture Revision</h2>
+            <div class="card-meta-row">
+              <span class="card-subtitle">Sunlu T3 Subsystem 01 · Linear Rails/Rods &amp; 120mm 6k Fan Removal</span>
+              <span class="time-tag updated">Last Update: Nov 2026</span>
+            </div>
+          </div>
+          <div class="badge-group">
+            <span class="badge badge-redesign">Redesign</span>
+            <span class="badge badge-progress">Build in Progress</span>
+          </div>
+        </div>
+
+        <p class="card-desc">
+          Ground-up mechanical and airflow overhaul of a Sunlu T3 featuring a custom Y-axis linear rod system, X-axis linear rail, Z-axis frame bracing, a custom electronics chassis, and a <strong>BIQU H2 V2S Lite</strong> direct-drive extruder. In the latest revision, the oversized <strong>120mm 6,000 RPM auxiliary fan is being removed</strong> to simplify ducting, reduce noise and bulk, and streamline the gantry/chassis layout alongside a 40mm 12,000 RPM hotend fan.
+        </p>
+
+        <div class="dev-tracker">
+          <div class="tracker-header">
+            <span class="tracker-title">Development Status Tracker</span>
+            <span class="tracker-stage-label">Stage 3 of 5 // Chassis Revision &amp; Fan Removal</span>
+          </div>
+          <div class="tracker-steps">
+            <div class="tracker-step done"><div class="tracker-bar"></div><span>01. v1 Operational</span></div>
+            <div class="tracker-step done"><div class="tracker-bar"></div><span>02. Linear Rail/Rod Mod</span></div>
+            <div class="tracker-step active rework"><div class="tracker-bar"></div><span>03. 120mm Fan Removal</span></div>
+            <div class="tracker-step"><div class="tracker-bar"></div><span>04. Electronics Bay Fit</span></div>
+            <div class="tracker-step"><div class="tracker-bar"></div><span>05. Final Assembly</span></div>
+          </div>
+          <div class="tracker-now">
+            <strong>Currently Working On:</strong> Removing the 120mm 6,000 RPM auxiliary cooling assembly, updating the printed shrouds and electronics enclosure mounts, and preparing space for the new ATmega328P daughterboard and mainboard migration.
+          </div>
+        </div>
+
+        <div class="detail-section-label">Mechanical &amp; Thermal Specifications</div>
+        <div class="specs-grid">
+          <div class="spec-box"><span>Extruder</span><strong>BIQU H2 V2S Lite Direct Drive</strong></div>
+          <div class="spec-box"><span>Motion System</span><strong>X Linear Rail / Custom Y Rods</strong></div>
+          <div class="spec-box"><span>Cooling Revision</span><strong>120mm 6k Fan Removed · 40mm 12k Hotend</strong></div>
+          <div class="spec-box"><span>Mainboard Migration</span><strong>Mellow FLY D5 / BTT Pico Eval</strong></div>
+        </div>
+      </template>
+
+      <!-- TEMPLATE 06: SUNLU T3 ATMEGA328P DAUGHTERBOARD -->
+      <template id="tpl-proj-sunlu-pcb"
+                data-group="Sunlu T3 Overhaul Program // Subsystem 02 of 04"
+                data-program="sunlu"
+                data-bg="none"
+                data-short-title="02. ATmega328P Board">
+        <div class="detail-header">
+          <div>
+            <h2>Sunlu T3 — ATmega328P Comms &amp; MOSFET Daughterboard</h2>
+            <div class="card-meta-row">
+              <span class="card-subtitle">Sunlu T3 Subsystem 02 · Orange Pi–Mainboard Bridge &amp; MOSFET Switching PCB</span>
+              <span class="time-tag updated">Last Update: Nov 2026</span>
+            </div>
+          </div>
+          <div class="badge-group">
+            <span class="badge badge-progress">Build in Progress</span>
+          </div>
+        </div>
+
+        <p class="card-desc">
+          Custom auxiliary controller PCB powered by an <strong>ATmega328P</strong> microcontroller, designed specifically for the rebuilt Sunlu T3 electronics bay. Serves two core functions: managing reliable <strong>Orange Pi Zero 2W ↔ printer mainboard</strong> communication routing, and providing dedicated <strong>low-side MOSFET power switching</strong> channels for PWM cooling fans and enclosure LED strips.
+        </p>
+
+        <div class="dev-tracker">
+          <div class="tracker-header">
+            <span class="tracker-title">Development Status Tracker</span>
+            <span class="tracker-stage-label">Stage 2 of 5 // Schematic Capture &amp; MOSFET Stage Design</span>
+          </div>
+          <div class="tracker-steps">
+            <div class="tracker-step done"><div class="tracker-bar"></div><span>01. I/O &amp; Bus Spec</span></div>
+            <div class="tracker-step active"><div class="tracker-bar"></div><span>02. Schematics &amp; PCB</span></div>
+            <div class="tracker-step"><div class="tracker-bar"></div><span>03. Board Fab &amp; Solder</span></div>
+            <div class="tracker-step"><div class="tracker-bar"></div><span>04. MOSFET Load Test</span></div>
+            <div class="tracker-step"><div class="tracker-bar"></div><span>05. Chassis Integration</span></div>
+          </div>
+          <div class="tracker-now">
+            <strong>Currently Working On:</strong> Selecting logic-level N-channel MOSFETs with flyback/gate protection for inductive fan loads, mapping UART/I²C headers between the Orange Pi Zero 2W and mainboard, and laying out the ATmega328P daughterboard PCB.
+          </div>
+        </div>
+
+        <div class="detail-section-label">Hardware Specifications</div>
+        <div class="specs-grid">
+          <div class="spec-box"><span>Microcontroller</span><strong>ATmega328P (8-bit AVR)</strong></div>
+          <div class="spec-box"><span>Comms Role</span><strong>Orange Pi Zero 2W ↔ Mainboard</strong></div>
+          <div class="spec-box"><span>Power Outputs</span><strong>MOSFET Switched Fans &amp; LEDs</strong></div>
+          <div class="spec-box"><span>Target Bay</span><strong>Sunlu T3 Custom Electronics Chassis</strong></div>
+        </div>
+      </template>
+
+      <!-- TEMPLATE 07: SUNLU T3 BRIDGE FIRMWARE & KLIPPER -->
+      <template id="tpl-proj-sunlu-fw"
+                data-group="Sunlu T3 Overhaul Program // Subsystem 03 of 04"
+                data-program="sunlu"
+                data-bg="none"
+                data-short-title="03. Bridge FW & Klipper">
+        <div class="detail-header">
+          <div>
+            <h2>Sunlu T3 — Daughterboard Firmware &amp; Klipper Secondary MCU</h2>
+            <div class="card-meta-row">
+              <span class="card-subtitle">Sunlu T3 Subsystem 03 · ATmega328P Serial/I²C Control &amp; Klipper Macros</span>
+              <span class="time-tag updated">Planned Architecture · Nov 2026</span>
+            </div>
+          </div>
+          <div class="badge-group">
+            <span class="badge badge-concept">Concept</span>
+          </div>
+        </div>
+
+        <p class="card-desc">
+          Planned firmware and host-side Klipper configuration for the ATmega328P daughterboard. Configures the ATmega328P either as a secondary Klipper MCU or dedicated serial/I²C peripheral controller on the <strong>Orange Pi Zero 2W</strong>, exposing PWM fan duty cycles, print-state LED lighting macros, and clean communication handshaking with the primary motion board.
+        </p>
+
+        <div class="detail-section-label">Planned Software Architecture</div>
+        <div class="specs-grid">
+          <div class="spec-box"><span>Linux Host</span><strong>Orange Pi Zero 2W (Klipper)</strong></div>
+          <div class="spec-box"><span>Secondary Target</span><strong>ATmega328P Daughterboard</strong></div>
+          <div class="spec-box"><span>Controlled Loads</span><strong>PWM Fan Channels &amp; Status LEDs</strong></div>
+          <div class="spec-box"><span>Current Phase</span><strong>Pinout &amp; Klipper Config Mapping</strong></div>
+        </div>
+      </template>
+
+      <!-- TEMPLATE 08: SUNLU T3 TUNING & INPUT SHAPER -->
+      <template id="tpl-proj-sunlu-tuning"
+                data-group="Sunlu T3 Overhaul Program // Subsystem 04 of 04"
+                data-program="sunlu"
+                data-bg="none"
+                data-short-title="04. Input Shaper & Tune">
+        <div class="detail-header">
+          <div>
+            <h2>Sunlu T3 — Commissioning &amp; Input Shaper Calibration</h2>
+            <div class="card-meta-row">
+              <span class="card-subtitle">Sunlu T3 Subsystem 04 · ADXL345 Resonance Compensation &amp; Thermal Verification</span>
+              <span class="time-tag updated">Planned Validation · Nov 2026</span>
+            </div>
+          </div>
+          <div class="badge-group">
+            <span class="badge badge-concept">Concept</span>
+          </div>
+        </div>
+
+        <p class="card-desc">
+          Final validation and calibration milestone for the rebuilt Sunlu T3 once the revised cooling ducting, mainboard migration, and ATmega328P daughterboard are installed. Includes ADXL345 input-shaper frequency sweeps across the linear-rail X and linear-rod Y axes, hotend/bed PID tuning, and thermal endurance checks on the MOSFET fan and LED drivers.
+        </p>
+
+        <div class="detail-section-label">Validation Scope</div>
+        <div class="specs-grid">
+          <div class="spec-box"><span>Resonance Test</span><strong>ADXL345 Input Shaper (X &amp; Y)</strong></div>
+          <div class="spec-box"><span>Thermal Tuning</span><strong>BIQU H2 V2S Lite &amp; Bed PID</strong></div>
+          <div class="spec-box"><span>Electronics Check</span><strong>MOSFET Load &amp; Comms Stress Test</strong></div>
+          <div class="spec-box"><span>Current Phase</span><strong>Awaiting Hardware Assembly</strong></div>
+        </div>
+      </template>
+
+      <!-- TEMPLATE 09: HEXCORE -->
       <template id="tpl-proj-hexcore"
                 data-group="Hardware & Additive Systems"
-                data-x65="false"
+                data-program="none"
                 data-bg="url('pictures/obrazek.png')"
                 data-short-title="Hexcore CoreXY">
         <div class="detail-header">
@@ -1907,10 +2315,10 @@
         </div>
       </template>
 
-      <!-- TEMPLATE 06: ACTIVE PRESSURE REGULATION BOARD -->
+      <!-- TEMPLATE 10: ACTIVE PRESSURE REGULATION BOARD -->
       <template id="tpl-proj-pressure"
                 data-group="CTU Space Research // Avionics & PCBs"
-                data-x65="false"
+                data-program="none"
                 data-bg="none"
                 data-short-title="Active Pressure Board">
         <div class="detail-header">
@@ -1956,10 +2364,10 @@
         </div>
       </template>
 
-      <!-- TEMPLATE 07: METRO EXPERIMENT PAYLOAD -->
+      <!-- TEMPLATE 11: METRO EXPERIMENT PAYLOAD -->
       <template id="tpl-proj-euroc"
                 data-group="CTU Space Research & CTU FME // Flight Hardware"
-                data-x65="false"
+                data-program="none"
                 data-bg="none"
                 data-short-title="METRO Payload">
         <div class="detail-header">
@@ -2070,10 +2478,10 @@
         </div>
       </template>
 
-      <!-- TEMPLATE 08: ESP32 N2O LOGGER -->
+      <!-- TEMPLATE 12: ESP32 N2O LOGGER -->
       <template id="tpl-proj-esp32-daq"
                 data-group="CTU Space Research // Propulsion Test Instrumentation"
-                data-x65="false"
+                data-program="none"
                 data-bg="none"
                 data-short-title="ESP32 N₂O Logger">
         <div class="detail-header">
@@ -2120,60 +2528,10 @@
         </div>
       </template>
 
-      <!-- TEMPLATE 09: SUNLU T3 -->
-      <template id="tpl-proj-sunlu"
-                data-group="Hardware & Additive Systems"
-                data-x65="false"
-                data-bg="none"
-                data-short-title="Sunlu T3 Overhaul">
-        <div class="detail-header">
-          <div>
-            <h2>Sunlu T3 — Heavy Mechanical &amp; Cooling Overhaul</h2>
-            <div class="card-meta-row">
-              <span class="card-subtitle">Custom Motion System &amp; High-Static-Pressure Cooling</span>
-              <span class="time-tag updated">Last Update: Jul 2025</span>
-            </div>
-          </div>
-          <div class="badge-group">
-            <span class="badge badge-redesign">Redesign</span>
-            <span class="badge badge-progress">Build in Progress</span>
-          </div>
-        </div>
-
-        <p class="card-desc">
-          Extensive ground-up rebuild of a Sunlu T3 featuring a custom Y-axis linear rod system, X-axis linear rail, Z-axis frame bracing, a custom electronics chassis, and extreme part cooling driven by a 120mm 6,000 RPM Arctic auxiliary fan alongside a 40mm 12,000 RPM hotend fan.
-        </p>
-
-        <div class="dev-tracker">
-          <div class="tracker-header">
-            <span class="tracker-title">Development Status Tracker</span>
-            <span class="tracker-stage-label">Stage 3 of 5 // Mechanical Rebuild &amp; MCU Migration</span>
-          </div>
-          <div class="tracker-steps">
-            <div class="tracker-step done"><div class="tracker-bar"></div><span>01. v1 Operational</span></div>
-            <div class="tracker-step done"><div class="tracker-bar"></div><span>02. v2 CAD Mod</span></div>
-            <div class="tracker-step active rework"><div class="tracker-bar"></div><span>03. Rebuild &amp; MCU</span></div>
-            <div class="tracker-step"><div class="tracker-bar"></div><span>04. Klipper Config</span></div>
-            <div class="tracker-step"><div class="tracker-bar"></div><span>05. Input Shaper</span></div>
-          </div>
-          <div class="tracker-now">
-            <strong>Currently Working On:</strong> Disassembled for a visual redesign, mechanical optimization, and control board migration (evaluating Mellow FLY D5 vs. BTT Pico alongside an Orange Pi Zero 2W).
-          </div>
-        </div>
-
-        <div class="detail-section-label">Hardware Specifications</div>
-        <div class="specs-grid">
-          <div class="spec-box"><span>Extruder</span><strong>BIQU H2 V2S Lite</strong></div>
-          <div class="spec-box"><span>Motion</span><strong>X Linear Rail / Custom Y Rods</strong></div>
-          <div class="spec-box"><span>Cooling</span><strong>120mm 6k RPM + 40mm 12k RPM</strong></div>
-          <div class="spec-box"><span>Host / MCU</span><strong>Orange Pi Zero 2W (Klipper)</strong></div>
-        </div>
-      </template>
-
-      <!-- TEMPLATE 10: 5" FPV DRONE -->
+      <!-- TEMPLATE 13: 5" FPV DRONE -->
       <template id="tpl-proj-fpv"
                 data-group="Multirotor & UAV Builds"
-                data-x65="false"
+                data-program="none"
                 data-bg="none"
                 data-short-title="5&quot; FPV Quadcopter">
         <div class="detail-header">
@@ -2231,10 +2589,10 @@
         </div>
       </template>
 
-      <!-- TEMPLATE 11: POWER & EFUSE PCB -->
+      <!-- TEMPLATE 14: POWER & EFUSE PCB -->
       <template id="tpl-proj-efuse"
                 data-group="CTU Space Research // Power Electronics"
-                data-x65="false"
+                data-program="none"
                 data-bg="none"
                 data-short-title="Power & eFuse PCB">
         <div class="detail-header">
@@ -2283,10 +2641,10 @@
         </div>
       </template>
 
-      <!-- TEMPLATE 12: LIQUID ROCKET PROPULSION -->
+      <!-- TEMPLATE 15: LIQUID ROCKET PROPULSION -->
       <template id="tpl-proj-liquid"
                 data-group="Conceptual R&D"
-                data-x65="false"
+                data-program="none"
                 data-bg="none"
                 data-short-title="Liquid Rocket Propulsion">
         <div class="detail-header">
@@ -2316,7 +2674,7 @@
 
     </div>
 
-    <!-- CONTACT & AFFILIATIONS PANEL (Shared across Overview & Project Detail Views) -->
+    <!-- CONTACT & AFFILIATIONS PANEL (Shared across all Views) -->
     <section id="contact" class="contact-panel">
       <div>
         <h2>Get in Touch</h2>
@@ -2351,25 +2709,69 @@
       'proj-aether-fc',
       'proj-aether-fw',
       'proj-aether-radar',
+      'proj-sunlu-mech',
+      'proj-sunlu-pcb',
+      'proj-sunlu-fw',
+      'proj-sunlu-tuning',
       'proj-hexcore',
       'proj-pressure',
       'proj-euroc',
       'proj-esp32-daq',
-      'proj-sunlu',
       'proj-fpv',
       'proj-efuse',
       'proj-liquid'
     ];
 
     const overviewView = document.getElementById('overview-view');
+    const projectsView = document.getElementById('projects-view');
     const detailView = document.getElementById('detail-view');
+
     const detailMount = document.getElementById('detail-mount');
     const detailBreadcrumb = document.getElementById('detail-breadcrumb');
     const detailX65Bar = document.getElementById('detail-x65-bar');
+    const detailSunluBar = document.getElementById('detail-sunlu-bar');
+
+    const backToPrevViewBtn = document.getElementById('back-to-prev-view');
     const prevProjectBtn = document.getElementById('prev-project-btn');
     const nextProjectBtn = document.getElementById('next-project-btn');
 
     let lastOverviewScrollY = 0;
+    let lastProjectsScrollY = 0;
+    let lastParentView = 'overview'; // 'overview' | 'projects'
+
+    function hideAllViews() {
+      overviewView.classList.add('hidden');
+      projectsView.classList.add('hidden');
+      detailView.classList.add('hidden');
+    }
+
+    function showOverviewPage(pushHash = true) {
+      if (!projectsView.classList.contains('hidden')) {
+        lastProjectsScrollY = window.scrollY;
+      }
+      hideAllViews();
+      overviewView.classList.remove('hidden');
+
+      if (pushHash && (window.location.hash === '#projects' || window.location.hash.startsWith('#project/'))) {
+        history.pushState(null, '', window.location.pathname + window.location.search);
+      }
+
+      window.scrollTo({ top: lastOverviewScrollY, behavior: 'instant' });
+    }
+
+    function showProjectsIndexPage(pushHash = true, resetScroll = false) {
+      if (!overviewView.classList.contains('hidden')) {
+        lastOverviewScrollY = window.scrollY;
+      }
+      hideAllViews();
+      projectsView.classList.remove('hidden');
+
+      if (pushHash && window.location.hash !== '#projects') {
+        history.pushState(null, '', '#projects');
+      }
+
+      window.scrollTo({ top: resetScroll ? 0 : lastProjectsScrollY, behavior: 'instant' });
+    }
 
     function openProjectPage(projectId, pushHash = true) {
       const tpl = document.getElementById(`tpl-${projectId}`);
@@ -2380,15 +2782,31 @@
 
       if (!overviewView.classList.contains('hidden')) {
         lastOverviewScrollY = window.scrollY;
+        lastParentView = 'overview';
+      } else if (!projectsView.classList.contains('hidden')) {
+        lastProjectsScrollY = window.scrollY;
+        lastParentView = 'projects';
       }
+
+      // Configure smart back button label
+      backToPrevViewBtn.textContent = lastParentView === 'projects'
+        ? '← Back to All Projects'
+        : '← Back to Main Overview';
 
       // Populate detail view from template
       detailBreadcrumb.textContent = tpl.dataset.group || 'Project Build Log';
-      const isX65 = tpl.dataset.x65 === 'true';
-      detailX65Bar.classList.toggle('hidden', !isX65);
+      const program = tpl.dataset.program || 'none';
 
-      if (isX65) {
+      detailX65Bar.classList.toggle('hidden', program !== 'x65');
+      if (program === 'x65') {
         detailX65Bar.querySelectorAll('.sub-jumper').forEach(link => {
+          link.classList.toggle('active-sub', link.dataset.project === projectId);
+        });
+      }
+
+      detailSunluBar.classList.toggle('hidden', program !== 'sunlu');
+      if (program === 'sunlu') {
+        detailSunluBar.querySelectorAll('.sub-jumper').forEach(link => {
           link.classList.toggle('active-sub', link.dataset.project === projectId);
         });
       }
@@ -2414,8 +2832,8 @@
       nextProjectBtn.textContent = `${nextTitle} →`;
       nextProjectBtn.onclick = () => openProjectPage(nextId, true);
 
-      // Switch views
-      overviewView.classList.add('hidden');
+      // Switch view
+      hideAllViews();
       detailView.classList.remove('hidden');
 
       if (pushHash) {
@@ -2425,29 +2843,33 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function showOverviewPage(pushHash = true) {
-      detailView.classList.add('hidden');
-      overviewView.classList.remove('hidden');
-
-      if (pushHash && window.location.hash.startsWith('#project/')) {
-        history.pushState(null, '', window.location.pathname + window.location.search);
+    // Handle click-through navigation across all 3 views
+    document.addEventListener('click', (e) => {
+      const projectLink = e.target.closest('.open-project-link');
+      if (projectLink) {
+        e.preventDefault();
+        openProjectPage(projectLink.dataset.project, true);
+        return;
       }
 
-      window.scrollTo({ top: lastOverviewScrollY, behavior: 'instant' });
-    }
-
-    // Handle clicking any "Read Full Build Log" / project link
-    document.addEventListener('click', (e) => {
-      const link = e.target.closest('.open-project-link');
-      if (link) {
+      const projectsIndexLink = e.target.closest('.open-projects-index');
+      if (projectsIndexLink) {
         e.preventDefault();
-        const projectId = link.dataset.project;
-        openProjectPage(projectId, true);
+        showProjectsIndexPage(true, true);
       }
     });
 
-    document.getElementById('back-to-overview').addEventListener('click', () => showOverviewPage(true));
-    document.getElementById('mid-overview-btn').addEventListener('click', () => showOverviewPage(true));
+    document.getElementById('back-from-projects').addEventListener('click', () => showOverviewPage(true));
+    document.getElementById('back-to-home').addEventListener('click', () => showOverviewPage(true));
+    document.getElementById('mid-projects-btn').addEventListener('click', () => showProjectsIndexPage(true, false));
+
+    backToPrevViewBtn.addEventListener('click', () => {
+      if (lastParentView === 'projects') {
+        showProjectsIndexPage(true, false);
+      } else {
+        showOverviewPage(true);
+      }
+    });
 
     // Sync view with URL hash (supports Browser Back/Forward & direct shared links)
     function handleRouteFromHash() {
@@ -2455,6 +2877,8 @@
       if (hash.startsWith('#project/')) {
         const projectId = hash.replace('#project/', '');
         openProjectPage(projectId, false);
+      } else if (hash === '#projects') {
+        showProjectsIndexPage(false, false);
       } else {
         showOverviewPage(false);
         if (hash && hash.length > 1) {
@@ -2467,10 +2891,10 @@
     window.addEventListener('hashchange', handleRouteFromHash);
     window.addEventListener('DOMContentLoaded', handleRouteFromHash);
 
-    // Status Filter Logic on Overview Page
+    // Status Filter Logic on Projects Index Page
     const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('#overview-view .project-card');
-    const sectionGroups = ['x65', 'other-builds', 'concepts'];
+    const cards = document.querySelectorAll('#projects-view .project-card');
+    const sectionGroups = ['x65', 'sunlu', 'other-builds', 'concepts'];
 
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2488,8 +2912,8 @@
         });
 
         sectionGroups.forEach(group => {
-          const groupContainer = document.querySelector(`#overview-view section[data-section-group="${group}"]`);
-          const groupTitle = document.querySelector(`#overview-view .section-title[data-section-group="${group}"]`);
+          const groupContainer = document.querySelector(`#projects-view section[data-section-group="${group}"]`);
+          const groupTitle = document.querySelector(`#projects-view .section-title[data-section-group="${group}"]`);
           if (groupContainer && groupTitle) {
             const hasVisibleCards = groupContainer.querySelectorAll('.project-card:not(.hidden)').length > 0;
             groupTitle.classList.toggle('hidden', !hasVisibleCards);
